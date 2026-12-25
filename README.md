@@ -85,6 +85,16 @@ Catppuccin Mocha 색상을 tmux 기본 기능으로 적용합니다. 별도의 �
 
 프로그램 이름은 모든 너비에서 최대 12열까지 표시합니다. 터미널 너비가 100열 미만이면 호스트 이름, 80열 미만이면 날짜, 60열 미만이면 세션 이름, 40열 미만이면 시간까지 숨깁니다.
 
+## 확장 키 입력과 Shift+Enter
+
+모든 패널에서 확장 키 입력을 활성화합니다(`extended-keys always`, `extended-keys-format csi-u`). 터미널이 두 키를 구분해 보내면 tmux는 `Shift+Enter`를 `ESC [ 13 ; 2 u`로, 일반 `Enter`를 기존 방식으로 전달합니다. 줄바꿈 등 실제 동작은 각 프로그램의 키 지원에 따라 달라집니다.
+
+이전 Codex 전용 바인딩을 이미 적용한 tmux 서버에서는 설정을 다시 읽은 뒤 `tmux unbind-key -n S-Enter`를 한 번 실행해 남아 있는 바인딩을 해제하세요.
+
+외부 터미널의 `TERM`이 `xterm-256color`이면 tmux가 Kitty 키보드 프로토콜로 확장 키 입력을 요청합니다. 이 설정은 같은 `TERM`을 쓰는 다른 터미널에도 적용되며, 지원 여부에 따라 동작이 달라질 수 있습니다.
+
+설치 후 기존 세션에서는 `Ctrl+b` → `R`로 설정을 다시 읽고 `Ctrl+b` → `d`로 분리한 뒤 `tmux attach`로 다시 연결하세요. Neovim에서 `:lua print(vim.fn.keytrans(vim.fn.getcharstr()))`를 실행하고 `Shift+Enter`를 눌러 `<S-CR>`로 표시되는지 확인할 수 있습니다.
+
 ## 단축키
 
 기본 prefix인 `Ctrl+b`를 누른 뒤 손을 떼고 다음 키를 누릅니다.
