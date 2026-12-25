@@ -85,9 +85,11 @@ Catppuccin Mocha 색상을 tmux 기본 기능으로 적용합니다. 별도의 �
 
 프로그램 이름은 모든 너비에서 최대 12열까지 표시합니다. 터미널 너비가 100열 미만이면 호스트 이름, 80열 미만이면 날짜, 60열 미만이면 세션 이름, 40열 미만이면 시간까지 숨깁니다.
 
-## 확장 키 입력
+## Windows Terminal 키 입력
 
-tmux는 확장 키 입력을 요청한 프로그램에 CSI u 형식으로 키를 전달합니다. Windows Terminal에서 시작한 서버에서는 `WT_SESSION`을 확인해 `xterm-256color` 연결에 Kitty 키보드 프로토콜을 요청합니다. 이 모드에서는 `Shift+Enter`와 `Enter`가 구분됩니다. Windows Terminal이 보내는 `ESC [ Q`만 F2로 변환합니다.
+tmux의 확장 키 전달은 끕니다(`extended-keys off`). Windows Terminal에서 시작한 서버는 WT_SESSION을 확인해 xterm-256color 연결을 초기화할 때 Kitty 키보드 모드를 요청하고 연결을 해제할 때 이전 모드로 복원합니다.
+
+Shift+Enter는 CSI u 형식으로 직접 전달하고, F2와 Esc는 각각 tmux의 F2와 Escape로 변환합니다. 일반 Enter는 그대로 전달합니다.
 
 기존 세션에서는 설치 후 `Ctrl+b` → `R`로 설정을 읽고 `Ctrl+b` → `d`로 분리한 뒤 `tmux attach`로 다시 연결하세요.
 
